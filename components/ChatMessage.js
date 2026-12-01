@@ -3,10 +3,19 @@ import React, { Component } from 'react';
 class ChatMessage extends Component {
 
     render() {
-    const { position = 'left', message } = this.props;
+    const {
+    position = 'left',
+    message,
+    timestamp
+    } = this.props;
+
     const isRight = position.toLowerCase() === 'right';
     
     const align = isRight ? 'text-right' : 'text-left';
+    const time = new Date(timestamp).toLocaleTimeString([], {
+    hour: 'numeric',
+    minute: '2-digit'
+    });
     const justify = isRight ? 'justify-content-end' : 'justify-content-start';
     
     const messageBoxStyles = {
@@ -30,9 +39,27 @@ class ChatMessage extends Component {
     
     return <div className={`w-100 my-1 d-flex ${justify}`}>
         <div style={messageBoxStyles}>
-        <span className={`d-block text-secondary ${align}`} style={messageStyles}>
+        <div className={align}>
+
+        <span
+            className={`d-block ${align}`}
+            style={messageStyles}
+        >
             {message}
         </span>
+
+        <div
+            style={{
+            fontSize: '0.7rem',
+            color: '#9f91b7',
+            opacity: 0.7,
+            marginTop: '4px'
+            }}
+        >
+            {time}
+        </div>
+
+        </div>
         </div>
     </div>
     }

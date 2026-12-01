@@ -9,6 +9,15 @@ const SAD_EMOJI = [55357, 56864];
 const HAPPY_EMOJI = [55357, 56832];
 const NEUTRAL_EMOJI = [55357, 56848];
 
+const CAT_AVATARS = [
+  '🐱',
+  '😺',
+  '😸',
+  '😹',
+  '🐈',
+  '🐈‍⬛'
+];
+
 class Chat extends Component {
 
     state = { chats: [] }
@@ -107,6 +116,14 @@ render() {
     const hasDelay = Math.ceil((chat.timestamp - previousChat.timestamp) / (1000 * 60)) > 1;
     
     const mood = chat.sentiment > 0 ? HAPPY_EMOJI : (chat.sentiment === 0 ? NEUTRAL_EMOJI : SAD_EMOJI);
+
+    const avatar =
+        CAT_AVATARS[
+        chat.user
+        .split('')
+        .reduce((sum, char) => sum + char.charCodeAt(0), 0)
+        % CAT_AVATARS.length
+        ];
     
     return (
         <Fragment key={index}>
@@ -116,11 +133,17 @@ render() {
             <span className="d-block" style={{ fontSize: '1.6rem' }}>
                 {String.fromCodePoint(...mood)}
             </span>
-            <span>{chat.user || 'Anonymous'}</span>
+            <span>
+            {avatar} {chat.user || 'Anonymous'}
+            </span>
             </div>
         ) }
         
-        <ChatMessage message={chat.message} position={position} />
+        <ChatMessage
+        message={chat.message}
+        position={position}
+        timestamp={chat.timestamp}
+        />
         
         </Fragment>
         );
