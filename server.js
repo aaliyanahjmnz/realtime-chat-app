@@ -4,9 +4,8 @@ const next = require('next');
 const Pusher = require('pusher');
 
 // Protects against well-known web vulnerabilities by setting HTTP headers appropriately
-const helmet = require('helmet');
+// const helmet = require('helmet'); // Causes issues with Pusher and Next.js, so it's commented out for now. Consider using it in production with proper configuration.
 const express = require('express');
-server.use(helmet());
 
 // Denial of Service Protection - Limits repeated requests to public APIs and/or endpoints such as password reset
 const rateLimit = require('express-rate-limit');
@@ -37,6 +36,8 @@ app.prepare()
   .then(() => {
   
     const server = express();
+    
+    //server.use(helmet());
 
     const limiter = rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -46,7 +47,19 @@ app.prepare()
     }
     });
     
-    server.use(cors());
+    const allowedOrigins = [
+      'http://localhost:3000'
+    ];
+
+    server.use(cors({
+      origin: function(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+          return callback(null, true);
+        }
+
+        callback(new Error('Not allowed by CORS'));
+      }
+    }));
     server.use(bodyParser.json());
     server.use(bodyParser.urlencoded({ extended: true }));
     server.use(limiter);
@@ -79,6 +92,9 @@ app.prepare()
     
     chatHistory.messages.push(chat);
     pusher.trigger('chat-room', 'new-message', { chat });
+
+    return res.json({ status: 'success' });
+
     });
     
     server.post('/messages', (req, res, next) => {
