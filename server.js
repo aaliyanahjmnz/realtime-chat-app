@@ -62,7 +62,7 @@ app.prepare()
     }));
     server.use(bodyParser.json());
     server.use(bodyParser.urlencoded({ extended: true }));
-    server.use(limiter);
+    // server.use(limiter);
     
     server.get('*', (req, res) => {
       return handler(req, res);

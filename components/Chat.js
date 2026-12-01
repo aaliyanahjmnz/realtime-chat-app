@@ -57,11 +57,44 @@ handleKeyUp = evt => {
 render() {
     return (this.props.activeUser && <Fragment>
     
-    <div className="border-bottom border-gray w-100 d-flex align-items-center bg-white" style={{ height: 90 }}>
-        <h2 className="text-dark mb-0 mx-4 px-2">{this.props.activeUser}</h2>
+    <div
+  className="w-100 d-flex align-items-center"
+  style={{
+    height: 90,
+    background: '#fff5fb',
+    borderBottom: '2px solid #ffe0f0'
+  }}
+>
+    <div className="mx-4">
+        <h2
+        style={{
+            margin: 0,
+            color: '#7b6794',
+            fontWeight: 'bold'
+        }}
+        >
+        🐾 PawPal
+        </h2>
+
+        <small
+        style={{
+            color: '#b8a7c7'
+        }}
+        >
+        chatting as {this.props.activeUser}
+        </small>
     </div>
 
-    <div className="px-4 pb-4 w-100 d-flex flex-row flex-wrap align-items-start align-content-start position-relative" style={{ height: 'calc(100% - 180px)', overflowY: 'scroll' }}>
+    </div>
+
+    <div
+    className="px-4 pb-4 w-100 d-flex flex-row flex-wrap align-items-start align-content-start position-relative"
+    style={{
+        height: 'calc(100% - 180px)',
+        overflowY: 'scroll',
+        background: '#fff6fb'
+    }}
+    >
 
     {this.state.chats.map((chat, index) => {
     
@@ -94,8 +127,25 @@ render() {
     })}
     </div>
     
-    <div className="border-top border-gray w-100 px-4 d-flex align-items-center bg-light" style={{ minHeight: 90 }}>
-        <textarea className="form-control px-3 py-2" onKeyUp={this.handleKeyUp} placeholder="Enter a chat message" style={{ resize: 'none' }}></textarea>
+    <div
+    className="w-100 px-4 d-flex align-items-center"
+    style={{
+        minHeight: 90,
+        background: '#fff5fb',
+        borderTop: '2px solid #ffe0f0'
+    }}
+    >
+        
+    <textarea
+    className="form-control px-3 py-2"
+    onKeyUp={this.handleKeyUp}
+    placeholder="Send a meow..."
+    style={{
+        resize: 'none',
+        borderRadius: '20px',
+        border: '2px solid #ffd1e8'
+    }}
+    ></textarea>
     </div>
     
     </Fragment> )

@@ -24,6 +24,7 @@
     "pusher-js": "^8.6.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sentiment": "^5.0.2"
+    "sentiment": "^5.0.2",
+    "validator": "^13.15.35"
   }
 }
