@@ -48,7 +48,8 @@ app.prepare()
     });
     
     const allowedOrigins = [
-      'http://localhost:3000'
+      'http://localhost:3000',
+      'https://realtime-chat-app-oilv.onrender.com'
     ];
 
     server.use(cors({
