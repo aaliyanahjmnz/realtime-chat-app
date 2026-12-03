@@ -162,7 +162,7 @@ render() {
     <textarea
     className="form-control px-3 py-2"
     onKeyUp={this.handleKeyUp}
-    placeholder="Send a meow..."
+    placeholder="Send a message..."
     style={{
         resize: 'none',
         borderRadius: '20px',
